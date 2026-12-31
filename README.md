@@ -30,3 +30,19 @@ The output ends up in `themes/` as `Alpental-Dark.ron` and `Alpental-Light.ron`.
 ## Design
 
 Alpental is built around a high-usability palette principle: UI chrome stays neutral and achromatic, with color reserved strictly for semantic meaning (errors, warnings, success states). The accent color is a neutral gray to avoid COSMIC's hardwired use of `accent` for selected text and focus indicators bleeding chromatic color into everyday interface elements.
+
+## COSMIC compatibility
+
+The palette matches the Alpental Zed project. Both backgrounds use the Zed
+editor surface (#FAFAFA and #151515). The desktop uses neutral focus accents
+and preserves the Alpental status colors. Edit the templates in `src/` and
+regenerate with `veneer build src themes`.
+
+COSMIC Settings 1.12 accepts the original floating-point colors but exports
+eight-digit hex. The templates now use that representation. The old
+`is_frosted` flag was ignored. Medium frosting applies to the system interface, panel and applets,
+leaving ordinary and maximized windows opaque.
+
+On Fedora with COSMIC Settings and dbus-run-session, run `bash verify.sh`
+to check names, colors and frosting after import and export in a temporary
+home. This does not change the active desktop.
